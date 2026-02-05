@@ -1,0 +1,12 @@
+// APT hook configuration for automatic Node.js patching on WSL1
+//
+// This configuration sets up hooks that detect when Node.js is being
+// installed or updated, and automatically applies a WSL1 compatibility
+// patch to fix page size issues.
+
+// Step 1: Before packages are installed, check if Node.js is in the batch
+DPkg::Pre-Install-Pkgs {"${INSTALL_DIR}/patch-node.sh --check";};
+DPkg::Tools::Options::${INSTALL_DIR}/patch-node.sh::Version "2";
+
+// Step 2: After all packages are installed, apply the patch if needed
+DPkg::Post-Invoke {"${INSTALL_DIR}/patch-node.sh --apply";};
